@@ -1,35 +1,39 @@
-**Geologist working on machine learning.** Background in mineralogy, petrology, ore deposits and
-geochemistry. I build things that connect the two: quantitative mineral prospectivity, geochemical
-data pipelines, and — on the infrastructure side — CPU inference and build systems.
+# beici-dev
 
-### Mineral prospectivity from public data
+Independent researcher working on how machine learning is evaluated in the earth sciences, and on
+making earth-science data usable.
 
-[**bc-prospectivity**](https://github.com/beici-dev/bc-prospectivity) maps porphyry-Cu potential across
-British Columbia from 65,008 stream-sediment samples and 15,142 mineral occurrences, all public.
-Spatial block CV, AUC 0.879, top 10% of area captures 63% of known occurrences. The same pipeline
-works for orogenic gold and skarn, and fails at chance level for magmatic Ni-Cu, where the deposit
-footprint is far below the sampling resolution.
+## Projects
 
-The write-up focuses on the methodological traps that make published numbers look better than they are:
-random splits inflate AUC by 0.040, and detection-limit handling only matters for non-tree models.
+### [sedchem](https://github.com/beici-dev/sedchem) · [doi:10.5281/zenodo.24984738](https://doi.org/10.5281/zenodo.24984738)
 
-### Tools
+A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 source datasets,
+8,665 samples, 137,365 measurements, the source DOI on every row.
 
-[**llama-ci-probe**](https://github.com/beici-dev/llama-ci-probe) builds and measures llama.cpp patches
-on free GitHub Actions runners, before and after in the same job, so the two halves are comparable.
+The interesting part is not the data, it is the harmonisation. A quarter of the datasets in a
+curated archive carried a unit error - a column labelled `ppm` holding weight percent - and
+quality-control columns sit next to measurements looking identical. Both are handled explicitly
+and logged.
 
-### In flight
+`python` · `pandas` · `PANGAEA` · `reproducible` · `MIT`
 
-- [llama.cpp #33961](https://github.com/ggml-org/llama.cpp/pull/33961) `cmake: make LLAMA_BUILD_SERVER=OFF build again`
+### [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) · [doi:10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)
 
-### What I care about
+Random cross-validation overstates the skill of spatially autocorrelated models by 0.04 to 0.05,
+measured on three unrelated public datasets. The spatial cross-validation score is itself a family
+of numbers rather than a number: on Covertype it ranges from 0.007 to 0.111 with only the block
+size changed.
 
-Reproducible numbers over adjectives. If there is a claim about behaviour, there should be a command
-that produces it.
+Includes a thirty-second test anyone can run on their own data, and a full experiment log
+including the results that failed.
 
----
+`python` · `scikit-learn` · `spatial statistics` · `evaluation` · `MIT`
 
-**中文**：矿物学·岩石学·矿床学 × 地球化学背景，主要做矿产定量预测和地球化学数据管线。
-[bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) 用 BC 省公开化探数据和矿床库做成矿预测，
-重点写方法的坑（随机划分虚高 0.040 AUC、未检出处理的模型依赖性、镍铜矿床的尺度失配）。
-基础设施方面做 llama.cpp 的 CPU 推理与构建系统。
+## Writing
+
+- [Your cross-validation score is inflated three times](https://dev.to/beicidev/your-cross-validation-score-is-inflated-three-times-and-use-spatial-cv-does-not-fix-it-1dj2)
+  - what the three inflations are and how to measure them
+
+## Elsewhere
+
+dev.to [@beicidev](https://dev.to/beicidev)
