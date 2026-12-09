@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earth science data and calculations, with the numbers checked</title>
+<meta name="description" content="Five open tools for mineralogy, petrology, geochemistry and sedimentology, each with a DOI, a test suite, and a notebook you can run in the browser.">
+<meta property="og:title" content="Earth science data and calculations, with the numbers checked">
+<meta property="og:description" content="Five open tools for mineralogy, petrology, geochemistry and sedimentology. Each with a DOI, tests, and a notebook that runs in the browser.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://beici-dev.github.io/">
+<style>
+:root{--ink:#111318;--mute:#5c6672;--line:#e3e7ec;--accent:#0a6b7c;--bg:#fbfcfd;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:64px 24px 96px}
+h1{font-size:2rem;line-height:1.25;margin:0 0 .4em;letter-spacing:-.02em}
+.lede{font-size:1.12rem;color:var(--mute);margin:0 0 2.6em;max-width:46em}
+h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);
+ font-weight:600;margin:3em 0 1.2em;border-bottom:1px solid var(--line);padding-bottom:.6em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+ padding:22px 24px;margin:0 0 16px}
+.card h3{margin:0 0 .25em;font-size:1.15rem;letter-spacing:-.01em}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.what{color:var(--mute);margin:.2em 0 1em;font-size:.97rem}
+.fact{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.83rem;margin:0 0 1em}
+.fact span{background:#eef3f6;color:#2d4653;border-radius:5px;padding:3px 9px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:.85rem;text-decoration:none;border:1px solid var(--line);
+ border-radius:6px;padding:5px 11px;color:#22303c}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.note{margin:1em 0 0;font-size:.86rem;color:var(--mute);font-style:italic}
+pre{background:#0f1418;color:#e6edf3;padding:13px 16px;border-radius:8px;
+ overflow-x:auto;font-size:.85rem;margin:.6em 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+footer{margin-top:4em;padding-top:1.6em;border-top:1px solid var(--line);
+ color:var(--mute);font-size:.88rem}
+footer a{color:var(--accent)}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#e8ecf1;--mute:#98a4b0;--line:#252c34;--bg:#0d1116;--card:#141a21;--accent:#5bc4d8}
+ .fact span{background:#1b242d;color:#a9c2d1}
+ .links a{color:#c7d3de}
+ pre{background:#06090c}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Earth science data and calculations, with the numbers checked</h1>
+<p class="lede">Five open tools for mineralogy, petrology, ore deposits, geochemistry and
+sedimentology. Each has a DOI, a test suite, and a notebook that runs in a browser without
+installing anything. Each one states in its README what it does not solve.</p>
+
+<h2>Test your own cross-validation</h2>
+<div class="card">
+  <h3><a href="https://github.com/beici-dev/bc-prospectivity">bc-prospectivity</a></h3>
+  <p class="what">Random cross-validation overstates the skill of a spatially autocorrelated model by
+  0.04 to 0.05, measured on three unrelated public datasets. This is the measurement, plus a notebook
+  that repeats it on your data in about a minute.</p>
+  <div class="fact"><span>preprint</span><span>0.050 &middot; 0.041 &middot; 0.041</span>
+  <span>block size matters: 0.007 to 0.111</span></div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.25000643">Preprint DOI</a>
+    <a href="https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb">Run in browser</a>
+    <a href="https://github.com/beici-dev/bc-prospectivity">Code</a>
+  </div>
+  <p class="note">Two findings cut against the standard advice, and both are reported as such.</p>
+</div>
+
+<h2>Mineralogy</h2>
+<div class="card">
+  <h3><a href="https://github.com/beici-dev/minform">minform</a></h3>
+  <p class="what">Mineral formula recalculation from electron microprobe analyses, with the
+  normalisation basis made explicit. The same hornblende gives 1.509 atoms of ferric iron on the
+  23-oxygen basis and 1.639 on the IMA 13-cation basis.</p>
+  <div class="fact"><span>18 tests</span><span>feldspar &middot; pyroxene &middot; olivine &middot; garnet &middot; amphibole</span>
+  <span>Droop cation balance</span></div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.25011912">DOI</a>
+    <a href="https://colab.research.google.com/github/beici-dev/minform/blob/main/mineral-formula-in-thirty-seconds.ipynb">Run in browser</a>
+    <a href="https://github.com/beici-dev/minform">Code</a>
+  </div>
+  <p class="note">The obvious way to estimate ferric iron is degenerate. The README explains why,
+  because the first version here made that mistake and a test caught it on one Python version only.</p>
+</div>
+
+<h2>Petrology</h2>
+<div class="card">
+  <h3><a href="https://github.com/beici-dev/petrocalc">petrocalc</a></h3>
+  <p class="what">The standard petrological calculations: CIPW norm, IUGS total-alkali-silica
+  classification, aluminium saturation, magnesium number, rare earth normalisation with Eu and Ce
+  anomalies.</p>
+  <div class="fact"><span>11 tests</span><span>reads the CSV a laboratory returns</span>
+  <span>agrees with published norms to a tenth of a percent</span></div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.24985366">DOI</a>
+    <a href="https://colab.research.google.com/github/beici-dev/petrocalc/blob/main/cipw-in-thirty-seconds.ipynb">Run in browser</a>
+    <a href="https://github.com/beici-dev/petrocalc">Code</a>
+  </div>
+  <pre><code>petrocalc norm analyses.csv</code></pre>
+</div>
+
+<h2>Sedimentology</h2>
+<div class="card">
+  <h3><a href="https://github.com/beici-dev/grainstat">grainstat</a></h3>
+  <p class="what">Grain size statistics, with the graphical and moment parameter families kept
+  apart. They give different numbers for the same sample and are frequently confused, so both are
+  computed and the method name travels with the result.</p>
+  <div class="fact"><span>10 tests</span><span>Folk and Ward 1957</span><span>Wentworth &middot; Pejrup CM</span></div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.24985394">DOI</a>
+    <a href="https://colab.research.google.com/github/beici-dev/grainstat/blob/main/grain-size-in-thirty-seconds.ipynb">Run in browser</a>
+    <a href="https://github.com/beici-dev/grainstat">Code</a>
+  </div>
+  <p class="note">On the notebook's own sample the two methods disagree about the sediment name:
+  fine sand by one, medium sand by the other.</p>
+</div>
+
+<div class="card">
+  <h3><a href="https://github.com/beici-dev/sedchem">sedchem</a></h3>
+  <p class="what">A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 source
+  datasets, 8,665 samples, 137,365 measurements, the source DOI on every row.</p>
+  <div class="fact"><span>dataset</span><span>231 unit corrections across 87 datasets</span>
+  <span>8 tests</span></div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.24984737">Data DOI</a>
+    <a href="https://colab.research.google.com/github/beici-dev/sedchem/blob/main/sedchem-in-five-minutes.ipynb">Run in browser</a>
+    <a href="https://github.com/beici-dev/sedchem">Code</a>
+  </div>
+  <p class="note">A quarter of the datasets in a curated archive carried a unit error that no
+  metadata field revealed. All 231 corrections are logged.</p>
+</div>
+
+<h2>Why these exist</h2>
+<p class="lede" style="font-size:1rem">A number is only worth reporting if someone can check it.
+Every project here ships the check: a test that reproduces the published value, a continuous
+integration run that fails if it moves, and a README section listing what does not work.</p>
+
+<footer>
+  Written by <a href="https://github.com/beici-dev">beici-dev</a>.
+  Everything is MIT or CC-BY and archived with a DOI.
+  &middot; <a href="https://dev.to/beicidev">Writing</a>
+</footer>
+
+</div>
+</body>
+</html>
