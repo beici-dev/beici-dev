@@ -3,11 +3,12 @@
 Independent researcher working on how machine learning is evaluated in the earth sciences, and on
 making earth-science data and calculations usable.
 
-Four projects, each with a DOI, each with tests, each stating what it does not solve.
+Four projects, each with a DOI, each with tests and continuous integration, each stating what it
+does not solve.
 
 ## Data
 
-### [sedchem](https://github.com/beici-dev/sedchem) · [doi:10.5281/zenodo.24984738](https://doi.org/10.5281/zenodo.24984738)
+### [sedchem](https://github.com/beici-dev/sedchem) · [doi:10.5281/zenodo.24984737](https://doi.org/10.5281/zenodo.24984737)
 
 A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 source datasets,
 8,665 samples, 137,365 measurements, the source DOI on every row.
@@ -20,7 +21,7 @@ next to measurements looking identical.
 
 ## Calculations
 
-### [petrocalc](https://github.com/beici-dev/petrocalc) · [doi:10.5281/zenodo.24985367](https://doi.org/10.5281/zenodo.24985367)
+### [petrocalc](https://github.com/beici-dev/petrocalc) · [doi:10.5281/zenodo.24985366](https://doi.org/10.5281/zenodo.24985366)
 
 CIPW norm, IUGS classification, aluminium saturation, magnesium number, rare earth normalisation.
 
@@ -31,7 +32,7 @@ what the oxides weighed.
 
 `python` · `petrology` · `geochemistry`
 
-### [grainstat](https://github.com/beici-dev/grainstat) · [doi:10.5281/zenodo.24985395](https://doi.org/10.5281/zenodo.24985395)
+### [grainstat](https://github.com/beici-dev/grainstat) · [doi:10.5281/zenodo.24985394](https://doi.org/10.5281/zenodo.24985394)
 
 Grain size statistics for siliciclastic sediment. Folk and Ward graphical parameters and moment
 parameters give different numbers for the same sample and are frequently confused in the
