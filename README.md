@@ -30,6 +30,15 @@ CIPW norm, IUGS classification, aluminium saturation, magnesium number, rare ear
 The norm avoids the two classic implementation bugs by deriving each mineral's mass from the oxides
 it consumes, and a test asserts that the minerals weigh what the oxides weighed.
 
+### [minform](https://github.com/beici-dev/minform) · [doi:10.5281/zenodo.25011912](https://doi.org/10.5281/zenodo.25011912)
+
+Mineral formula recalculation from electron microprobe analyses, with the normalisation basis made
+explicit. The same hornblende analysis gives 1.509 atoms of ferric iron on the 23-oxygen basis and
+1.639 on the IMA recommended 13-cation basis; both appear in published work, and neither is wrong so
+much as unstated. Validated by round trip from ideal compositions.
+
+`python` · `mineralogy` · `electron-microprobe`
+
 ### [grainstat](https://github.com/beici-dev/grainstat) · [doi:10.5281/zenodo.24985394](https://doi.org/10.5281/zenodo.24985394)
 
 Grain size statistics for siliciclastic sediment. Graphical and moment parameters give different
