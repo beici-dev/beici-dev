@@ -3,57 +3,38 @@
 Independent researcher working on how machine learning is evaluated in the earth sciences, and on
 making earth-science data and calculations usable.
 
-Four projects, each with a DOI, each with tests and continuous integration, each stating what it
-does not solve.
+## Papers
 
-## Data
+**[Three inflations in spatial machine learning](https://doi.org/10.5281/zenodo.25000643)** ·
+preprint, 2026
+
+Random cross-validation overstates the skill of spatially autocorrelated models by 0.04 to 0.05,
+measured on three unrelated public datasets. Blocked validation is itself optimistic. And the
+spatial cross-validation score is a family of numbers rather than a number: on Covertype the
+inflation ranges from 0.007 to 0.111 with only the block size changed.
+
+Code, experiment log and every number: [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity)
+
+## Software and data
 
 ### [sedchem](https://github.com/beici-dev/sedchem) · [doi:10.5281/zenodo.24984737](https://doi.org/10.5281/zenodo.24984737)
 
 A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 source datasets,
-8,665 samples, 137,365 measurements, the source DOI on every row.
-
-The interesting part is the harmonisation. A quarter of the datasets in a curated archive carried
-a unit error - a column labelled `ppm` holding weight percent - and quality-control columns sit
-next to measurements looking identical.
-
-`python` · `pandas` · `PANGAEA` · `reproducible`
-
-## Calculations
+8,665 samples, 137,365 measurements, the source DOI on every row. A quarter of the datasets in the
+archive carried a unit error; both those and the quality-control columns are handled explicitly and
+logged.
 
 ### [petrocalc](https://github.com/beici-dev/petrocalc) · [doi:10.5281/zenodo.24985366](https://doi.org/10.5281/zenodo.24985366)
 
 CIPW norm, IUGS classification, aluminium saturation, magnesium number, rare earth normalisation.
-
-The CIPW norm has two classic bugs - counting cations where the arithmetic is in oxide moles, and
-using the mineral formula weight where the oxide equivalent belongs. Both inflate quartz. This one
-derives each mineral's mass from the oxides it consumes, and a test asserts that the minerals weigh
-what the oxides weighed.
-
-`python` · `petrology` · `geochemistry`
+The norm avoids the two classic implementation bugs by deriving each mineral's mass from the oxides
+it consumes, and a test asserts that the minerals weigh what the oxides weighed.
 
 ### [grainstat](https://github.com/beici-dev/grainstat) · [doi:10.5281/zenodo.24985394](https://doi.org/10.5281/zenodo.24985394)
 
-Grain size statistics for siliciclastic sediment. Folk and Ward graphical parameters and moment
-parameters give different numbers for the same sample and are frequently confused in the
-literature, so this library computes both, requires you to say which, and keeps the method name in
-the result.
-
-`python` · `sedimentology`
-
-## Evaluation
-
-### [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) · [doi:10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)
-
-Random cross-validation overstates the skill of spatially autocorrelated models by 0.04 to 0.05,
-measured on three unrelated public datasets. The spatial cross-validation score is itself a family
-of numbers rather than a number: on Covertype it ranges from 0.007 to 0.111 with only the block
-size changed.
-
-Includes a thirty-second test anyone can run on their own data, and a full experiment log
-including the results that failed.
-
-`python` · `scikit-learn` · `spatial statistics`
+Grain size statistics for siliciclastic sediment. Graphical and moment parameters give different
+numbers for the same sample and are frequently confused, so both are computed and the method name
+travels with the result.
 
 ## Writing
 
