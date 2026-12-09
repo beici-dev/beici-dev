@@ -3,7 +3,9 @@
 Independent researcher working on how machine learning is evaluated in the earth sciences, and on
 making earth-science data and calculations usable.
 
-## Projects
+Four projects, each with a DOI, each with tests, each stating what it does not solve.
+
+## Data
 
 ### [sedchem](https://github.com/beici-dev/sedchem) · [doi:10.5281/zenodo.24984738](https://doi.org/10.5281/zenodo.24984738)
 
@@ -12,21 +14,33 @@ A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 sourc
 
 The interesting part is the harmonisation. A quarter of the datasets in a curated archive carried
 a unit error - a column labelled `ppm` holding weight percent - and quality-control columns sit
-next to measurements looking identical. Both are handled explicitly and logged.
+next to measurements looking identical.
 
-`python` · `pandas` · `PANGAEA` · `reproducible` · `MIT`
+`python` · `pandas` · `PANGAEA` · `reproducible`
+
+## Calculations
 
 ### [petrocalc](https://github.com/beici-dev/petrocalc) · [doi:10.5281/zenodo.24985367](https://doi.org/10.5281/zenodo.24985367)
 
-The standard petrological calculations implemented once and validated against the literature:
 CIPW norm, IUGS classification, aluminium saturation, magnesium number, rare earth normalisation.
 
 The CIPW norm has two classic bugs - counting cations where the arithmetic is in oxide moles, and
 using the mineral formula weight where the oxide equivalent belongs. Both inflate quartz. This one
-avoids them by deriving each mineral's mass from the oxides it consumes, and a test asserts that
-the minerals weigh what the oxides weighed.
+derives each mineral's mass from the oxides it consumes, and a test asserts that the minerals weigh
+what the oxides weighed.
 
-`python` · `petrology` · `geochemistry` · `MIT`
+`python` · `petrology` · `geochemistry`
+
+### [grainstat](https://github.com/beici-dev/grainstat) · [doi:10.5281/zenodo.24985395](https://doi.org/10.5281/zenodo.24985395)
+
+Grain size statistics for siliciclastic sediment. Folk and Ward graphical parameters and moment
+parameters give different numbers for the same sample and are frequently confused in the
+literature, so this library computes both, requires you to say which, and keeps the method name in
+the result.
+
+`python` · `sedimentology`
+
+## Evaluation
 
 ### [bc-prospectivity](https://github.com/beici-dev/bc-prospectivity) · [doi:10.5281/zenodo.24958028](https://doi.org/10.5281/zenodo.24958028)
 
@@ -38,7 +52,7 @@ size changed.
 Includes a thirty-second test anyone can run on their own data, and a full experiment log
 including the results that failed.
 
-`python` · `scikit-learn` · `spatial statistics` · `evaluation` · `MIT`
+`python` · `scikit-learn` · `spatial statistics`
 
 ## Writing
 
