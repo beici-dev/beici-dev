@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINML 鈥?mineral prospectivity, with validation that survives</title>
+<meta name="description" content="Prospectivity maps are validated by random cross-validation, which overstates skill on spatially autocorrelated data. MINML measures the gap.">
+<style>
+  :root {
+    --ink: #12151b; --mute: #5d6673; --line: #e3e6ec; --bg: #fbfbfc;
+    --teal: #0a6b7c; --rust: #b8561a; --wash: #f2f6f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 26px; }
+  header { padding: 88px 0 56px; border-bottom: 1px solid var(--line); }
+  .mark {
+    font-size: 13px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--teal); font-weight: 600;
+  }
+  h1 {
+    font-size: 40px; line-height: 1.14; margin: 18px 0 20px;
+    letter-spacing: -.025em; font-weight: 650;
+  }
+  .lede { font-size: 19px; color: var(--mute); margin: 0; max-width: 620px; }
+  section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  h2 {
+    font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--mute); font-weight: 600; margin: 0 0 26px;
+  }
+  p { margin: 0 0 16px; }
+  strong { font-weight: 650; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--mute); font-size: 13px;
+       letter-spacing: .05em; text-transform: uppercase; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.deploy td { background: var(--wash); font-weight: 600; }
+  .big {
+    display: flex; gap: 44px; flex-wrap: wrap; margin: 30px 0 8px;
+  }
+  .big div { flex: 1 1 150px; }
+  .big .n {
+    font-size: 38px; font-weight: 650; letter-spacing: -.03em;
+    color: var(--teal); line-height: 1;
+  }
+  .big .l { font-size: 13.5px; color: var(--mute); margin-top: 9px; }
+  ul { margin: 0 0 16px; padding-left: 20px; }
+  li { margin-bottom: 11px; }
+  .note {
+    background: var(--wash); border-left: 3px solid var(--teal);
+    padding: 18px 22px; margin: 26px 0; font-size: 15px;
+  }
+  .note.warn { border-left-color: var(--rust); }
+  .links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 8px; }
+  a { color: var(--teal); text-decoration: none; border-bottom: 1px solid #c8dde2; }
+  a:hover { border-bottom-color: var(--teal); }
+  code {
+    font: 13.5px/1.5 "SF Mono", Consolas, monospace;
+    background: #eef1f4; padding: 2px 6px; border-radius: 3px;
+  }
+  footer { padding: 46px 0 80px; color: var(--mute); font-size: 14px; }
+  footer a { color: var(--mute); border-bottom-color: var(--line); }
+  @media (max-width: 600px) {
+    h1 { font-size: 30px; }
+    header { padding: 56px 0 40px; }
+    .big .n { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mark">MINML</div>
+  <h1>Mineral prospectivity, with validation that survives.</h1>
+  <p class="lede">A prospectivity map is a claim about where to drill. Most are validated by random
+  cross-validation, which on spatially autocorrelated data reports a skill the map does not have.
+  MINML measures that gap, and produces maps that hold up when measured honestly.</p>
+</header>
+
+<section>
+  <h2>The number</h2>
+  <p>British Columbia, 65,008 stream-sediment samples, 1,397 deposit sites. The same model, three
+  validations, progressively closer to what a drill programme faces.</p>
+  <table>
+    <tr><th>Validation</th><th class="num">AUC</th><th class="num">Top-10% capture</th></tr>
+    <tr><td>Random 5-fold</td><td class="num">0.931</td><td class="num">74.0%</td></tr>
+    <tr><td>1-degree spatial blocks</td><td class="num">0.881</td><td class="num">61.8%</td></tr>
+    <tr class="deploy"><td>Known deposits withheld, 25 km buffer</td><td class="num">0.856</td><td class="num">34.2%</td></tr>
+  </table>
+  <div class="big">
+    <div><div class="n">2.2&times;</div><div class="l">less capture than the published number promises</div></div>
+    <div><div class="n">117</div><div class="l">deposit samples behind the deployment figure, interval 26 to 43%</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Why it happens, measured</h2>
+  <p>A controlled experiment on synthetic data where each candidate cause can be switched off
+  independently, 54 runs:</p>
+  <ul>
+    <li>A locatability of 39 times chance produced <strong>no inflation at all</strong> when the
+    model's residual was independent: mean +0.0004, p = 0.37.</li>
+    <li>A structured residual with low locatability produced <strong>+0.003</strong>.</li>
+    <li>Both together produced up to <strong>+0.070</strong>.</li>
+  </ul>
+  <div class="note">Neither condition is sufficient. Both are necessary. That is what lets the gap be
+  measured on a map you already have, rather than guessed at.</div>
+</section>
+
+<section>
+  <h2>What the tools do</h2>
+  <ul>
+    <li><strong>An audit.</strong> Given a map and its training data: the honest skill estimate, the
+    spatial range of the model's error, and the expected decay between the reported and the
+    deployment number.</li>
+    <li><strong>A map.</strong> A prospectivity surface produced under blocked validation, with the
+    uncertainty that blocking implies.</li>
+    <li><strong>Monitoring.</strong> As drill results arrive, re-estimate the decay.</li>
+  </ul>
+  <p>The first two run today on public data. <code>pip install</code> is not required: the pipelines
+  are scripts with no private dependencies, and every figure on this page is reproduced by them.</p>
+</section>
+
+<section>
+  <h2>What is honest about the stage</h2>
+  <div class="note warn">
+    <p style="margin:0 0 10px">No revenue, no customer, no team. This is research and open-source
+    software.</p>
+    <p style="margin:0">The British Columbia result uses public data; no proprietary audit has been
+    run. The synthetic experiment establishes a mechanism and does not settle magnitudes. The
+    deployment capture figure rests on 117 samples, and its interval spans 17 points.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Read the work</h2>
+  <p>Two preprints, five packages, and the failures.</p>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.25000642">Three inflations in spatial machine learning</a>
+    <a href="https://doi.org/10.5281/zenodo.25040929">What actually inflates the split</a>
+    <a href="https://github.com/beici-dev/bc-prospectivity">Pipeline</a>
+    <a href="https://github.com/beici-dev/spatial-cv-lab">Experiment</a>
+  </div>
+</section>
+
+<footer>
+  <p>MINML &middot; code MIT, text CC-BY-4.0 &middot;
+  <a href="https://github.com/beici-dev">github.com/beici-dev</a></p>
+</footer>
+
+</div>
+</body>
+</html>
