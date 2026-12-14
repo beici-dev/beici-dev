@@ -57,26 +57,33 @@ installing anything. Each one states in its README what it does not solve.</p>
 
 <h2>Papers</h2>
 <div class="card">
-  <h3><a href="https://doi.org/10.5281/zenodo.25041231">Two conditions are necessary for the spatial cross-validation inflation</a></h3>
-  <p class="what">A controlled experiment on synthetic data where each candidate cause can be
-  switched off. Across 54 runs, a locatability of 39 times chance produced no inflation at all when
-  the model's residual was independent. Neither condition is sufficient; both are necessary. Also
-  reports where the mechanism transfers to real data and where its magnitudes do not.</p>
-  <div class="fact"><span>preprint, 2026</span><span>54 runs</span><span>four pages</span></div>
+  <h3><a href="https://doi.org/10.5281/zenodo.25040929">Residual spatial structure is necessary for the cross-validation gap; locatability sets its size</a></h3>
+  <p class="what">A controlled factorial experiment on synthetic data where each candidate cause can be
+  switched off. In 18 cells (54 runs, three seeds each), an independent residual gave no inflation
+  across locatability from 1.3 to 39.3 times chance (mean +0.0004, 95% interval [-0.0008, +0.0016],
+  equivalent to zero within ±0.005, TOST p = 8.4e-5); with a structured residual the gap rises with
+  locatability (slope +0.00139 per unit, r = 0.880, p = 1.6e-4). Residual structure decides whether a
+  gap exists; locatability sets its size; block size did not change the gap in this design
+  (interaction p = 0.53). The paper also reports where the mechanism transfers to real data and where
+  its magnitudes do not.</p>
+  <div class="fact"><span>preprint, 2026</span><span>18 cells / 54 runs</span><span>six pages</span><span>TOST p = 8.4e-5</span></div>
   <div class="links">
-    <a href="https://doi.org/10.5281/zenodo.25041231">Read it</a>
+    <a href="https://doi.org/10.5281/zenodo.25040929">Read it</a>
     <a href="https://github.com/beici-dev/spatial-cv-lab">Code</a>
   </div>
 </div>
 <div class="card">
-  <h3><a href="https://doi.org/10.5281/zenodo.25000643">Three inflations in spatial machine learning</a></h3>
+  <h3><a href="https://doi.org/10.5281/zenodo.25000642">Three inflations in spatial machine learning, measured on three public spatial tasks</a></h3>
   <p class="what">The observational side: three unrelated public datasets, the measured inflation in
   each, and the finding that the spatial cross-validation score is a family of numbers rather than a
-  number.</p>
-  <div class="fact"><span>preprint, 2026</span><span>24 pages</span><span>three datasets</span></div>
+  number. On British Columbia stream-sediment data, 1-degree spatial blocks move AUC from 0.922 to
+  0.876; on Covertype, from 0.940 to 0.899. Withholding every sample within 25 km of all 195 known
+  ore-grade deposits drops top-10% capture from 62.7% to 34.2%.</p>
+  <div class="fact"><span>preprint, 2026</span><span>25 pages</span><span>three datasets</span><span>0.922 → 0.876</span></div>
   <div class="links">
-    <a href="https://doi.org/10.5281/zenodo.25000643">Read it</a>
+    <a href="https://doi.org/10.5281/zenodo.25000642">Read it</a>
     <a href="https://github.com/beici-dev/bc-prospectivity">Code</a>
+    <a href="https://beici-dev.github.io/bc-prospectivity/">Findings page</a>
   </div>
 </div>
 
@@ -84,29 +91,35 @@ installing anything. Each one states in its README what it does not solve.</p>
 <div class="card">
   <h3><a href="https://github.com/beici-dev/bc-prospectivity">bc-prospectivity</a></h3>
   <p class="what">Random cross-validation overstates the skill of a spatially autocorrelated model by
-  0.04 to 0.05, measured on three unrelated public datasets. This is the measurement, plus a notebook
-  that repeats it on your data in about a minute.</p>
-  <div class="fact"><span>preprint</span><span>0.050 &middot; 0.041 &middot; 0.041</span>
-  <span>block size matters: 0.007 to 0.111</span></div>
+  0.046 AUC on British Columbia stream-sediment data (0.922 → 0.876) and 0.041 on Covertype
+  (0.940 → 0.899), measured on public data. This is the measurement, plus a notebook that repeats it
+  on your data in about a minute.</p>
+  <div class="fact"><span>0.046 &middot; 0.041 &middot; 0.041</span>
+  <span>block-size sweep: +0.007 to +0.111</span><span>25 km holdout: 62.7% → 34.2%</span></div>
   <div class="links">
-    <a href="https://doi.org/10.5281/zenodo.25000643">Preprint DOI</a>
+    <a href="https://doi.org/10.5281/zenodo.25000642">Preprint DOI</a>
+    <a href="https://beici-dev.github.io/bc-prospectivity/">Findings page</a>
     <a href="https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb">Run in browser</a>
     <a href="https://github.com/beici-dev/bc-prospectivity">Code</a>
   </div>
-  <p class="note">Two findings cut against the standard advice, and both are reported as such.</p>
+  <p class="note">The coordinate ablation is decisive where predictors are not themselves spatial
+  fields (California housing) and uninformative on Covertype; the README reports where it fails.</p>
 </div>
 
 
 <div class="card">
   <h3><a href="https://github.com/beici-dev/spatial-cv-lab">spatial-cv-lab</a></h3>
-  <p class="what">A controlled experiment on what actually causes that inflation. Neither feature
-  locatability nor a spatially structured residual is sufficient on its own; both are necessary.
-  Across 54 runs, a locatability of 39 times chance produced no inflation at all when the residual
-  was independent.</p>
-  <div class="fact"><span>54 runs</span><span>two conditions, both necessary</span>
-  <span>8 tests</span></div>
+  <p class="what">A controlled factorial experiment on what actually causes that inflation. Residual
+  spatial structure is the condition that decides whether a gap exists; locatability sets its size.
+  Across six independent cells (eighteen runs) spanning locatability from 1.3 to 39.3 times chance,
+  the mean inflation is +0.0004 with a 95% interval of [-0.0008, +0.0016], equivalent to zero within
+  ±0.005 (TOST p = 8.4e-5). Block size, crossed at 50 and 200 km, did not change the gap in this
+  design (interaction p = 0.53).</p>
+  <div class="fact"><span>18 cells / 54 runs</span><span>TOST p = 8.4e-5</span>
+  <span>block-size interaction p = 0.53</span></div>
   <div class="links">
-    <a href="https://doi.org/10.5281/zenodo.25021237">DOI</a>
+    <a href="https://doi.org/10.5281/zenodo.25021236">DOI</a>
+    <a href="https://doi.org/10.5281/zenodo.25040929">Read the paper</a>
     <a href="https://github.com/beici-dev/spatial-cv-lab">Code</a>
     <a href="https://github.com/beici-dev/spatial-cv-lab#readme">The result</a>
   </div>
@@ -118,8 +131,8 @@ installing anything. Each one states in its README what it does not solve.</p>
 <div class="card">
   <h3><a href="https://github.com/beici-dev/minform">minform</a></h3>
   <p class="what">Mineral formula recalculation from electron microprobe analyses, with the
-  normalisation basis made explicit. The same hornblende gives 1.509 atoms of ferric iron on the
-  23-oxygen basis and 1.639 on the IMA 13-cation basis.</p>
+  normalisation basis made explicit. The same hornblende gives 1.717 atoms of ferric iron on the
+  24-anion, 15-cation basis and 0.878 on the IMA 13-cation basis.</p>
   <div class="fact"><span>18 tests</span><span>feldspar &middot; pyroxene &middot; olivine &middot; garnet &middot; amphibole</span>
   <span>Droop cation balance</span></div>
   <div class="links">
@@ -138,7 +151,7 @@ installing anything. Each one states in its README what it does not solve.</p>
   classification, aluminium saturation, magnesium number, rare earth normalisation with Eu and Ce
   anomalies.</p>
   <div class="fact"><span>11 tests</span><span>reads the CSV a laboratory returns</span>
-  <span>agrees with published norms to a tenth of a percent</span></div>
+  <span>within a few tenths of a percent on the feldspars</span></div>
   <div class="links">
     <a href="https://doi.org/10.5281/zenodo.24985366">DOI</a>
     <a href="https://colab.research.google.com/github/beici-dev/petrocalc/blob/main/cipw-in-thirty-seconds.ipynb">Run in browser</a>
@@ -171,7 +184,7 @@ installing anything. Each one states in its README what it does not solve.</p>
   that needed one, moves the fraction of samples enriched in both iron and manganese from
   4.9% to 14.8% or 2.6%.</p>
   <div class="fact"><span>dataset</span><span>231 unit corrections across 87 datasets</span>
-  <span>8 tests</span></div>
+  <span>10 tests</span><span>4.9% [2.1%, 9.5%]</span></div>
   <div class="links">
     <a href="https://doi.org/10.5281/zenodo.24984737">Data DOI</a>
     <a href="https://colab.research.google.com/github/beici-dev/sedchem/blob/main/sedchem-in-five-minutes.ipynb">Run in browser</a>
@@ -188,7 +201,8 @@ integration run that fails if it moves, and a README section listing what does n
 
 <footer>
   Written by <a href="https://github.com/beici-dev">beici-dev</a>.
-  Everything is MIT or CC-BY and archived with a DOI.
+  Open source under MIT, Apache-2.0 or AGPL-3.0, and archived with a DOI.
+  &copy; 2026 beici-dev.
   &middot; <a href="https://dev.to/beicidev">Writing</a>
 </footer>
 
