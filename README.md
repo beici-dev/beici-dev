@@ -8,16 +8,30 @@ README section listing what does not work.
 
 ## Papers
 
-**[Three inflations in spatial machine learning](https://doi.org/10.5281/zenodo.25000643)** ·
+**[Residual spatial structure is necessary for the cross-validation gap; locatability sets its size](https://doi.org/10.5281/zenodo.25040929)** ·
 preprint, 2026
 
-Random cross-validation overstates the skill of spatially autocorrelated models by 0.04 to 0.05,
-measured on three unrelated public datasets. Blocked validation is itself optimistic. And the
-spatial cross-validation score is a family of numbers rather than a number: on Covertype the
-inflation ranges from 0.007 to 0.111 with only the block size changed.
+A controlled factorial experiment on synthetic data where each candidate cause can be switched off.
+In 18 cells (54 runs, three seeds each), an independent residual gave no inflation across locatability
+from 1.3 to 39.3 times chance (mean +0.0004, 95% interval [-0.0008, +0.0016], equivalent to zero
+within ±0.005, TOST p = 8.4e-5); a structured residual gave a gap that rises with locatability
+(slope +0.00139 per unit, r = 0.880, p = 1.6e-4). Residual structure decides whether a gap exists;
+locatability sets its size; block size did not change the gap in this design (interaction p = 0.53).
+
+[Read the paper](https://doi.org/10.5281/zenodo.25040929) ·
+[Code](https://github.com/beici-dev/spatial-cv-lab)
+
+**[Three inflations in spatial machine learning, measured on three public spatial tasks](https://doi.org/10.5281/zenodo.25000642)** ·
+preprint, 2026
+
+Random cross-validation overstates the skill of spatially autocorrelated models by 0.046 AUC on
+British Columbia stream-sediment data (0.922 → 0.876) and 0.041 on Covertype (0.940 → 0.899). Spatial
+cross-validation is itself a family of numbers indexed by block size: on Covertype the inflation
+ranges from 0.007 to 0.111. Withholding every sample within 25 km of all 195 known ore-grade deposits
+drops top-10% capture from 62.7% to 34.2%.
 
 [Measure it on your own data](https://colab.research.google.com/github/beici-dev/bc-prospectivity/blob/main/quickstart.ipynb) -
-no installation, about a minute.
+no installation, about a minute. · [Read the findings](https://beici-dev.github.io/bc-prospectivity/)
 
 ## Software and data
 
@@ -25,9 +39,9 @@ Every one has a notebook that runs in a browser, so nothing has to be installed 
 
 ### [minform](https://github.com/beici-dev/minform) · [doi:10.5281/zenodo.25011912](https://doi.org/10.5281/zenodo.25011912)
 
-Mineral formula recalculation from electron microprobe analyses. The same hornblende gives 1.509
-atoms of ferric iron on the 23-oxygen basis and 1.639 on the IMA 13-cation basis; both appear in
-published work, and neither is wrong so much as unstated.
+Mineral formula recalculation from electron microprobe analyses. The same hornblende gives 1.717
+atoms of ferric iron on the 24-anion, 15-cation basis and 0.878 on the IMA 13-cation basis; both
+appear in published work, and neither is wrong so much as unstated.
 
 [Run it](https://colab.research.google.com/github/beici-dev/minform/blob/main/mineral-formula-in-thirty-seconds.ipynb)
 
@@ -54,6 +68,13 @@ A harmonised compilation of marine sediment geochemistry from PANGAEA: 352 sourc
 archive carried a unit error; both those and the quality-control columns are handled explicitly.
 
 [Run it](https://colab.research.google.com/github/beici-dev/sedchem/blob/main/sedchem-in-five-minutes.ipynb)
+
+### [op1-pipeline](https://github.com/beici-dev/op1-pipeline) · [doi:10.5281/zenodo.25199110](https://doi.org/10.5281/zenodo.25199110)
+
+A 26-stage, multi-model research pipeline with a number-provenance gate: every decimal in a
+manuscript must be rendered by a named slot from a result file, or the build stops. Includes two
+example papers, cross-validation optimism as a function of search space and sample size, and a 2-D
+Darcy parameter study of fault-controlled hydrothermal fluid flow.
 
 ## Writing
 
