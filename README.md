@@ -8,6 +8,20 @@ README section listing what does not work.
 
 ## Papers
 
+**[Project AGGREGATE: exploratory modelling of particle aggregation, transport, and fault-valve scale constraints in hydrothermal ore systems](https://doi.org/10.5281/zenodo.25247591)** ·
+working paper / preprint (not peer reviewed), 2026
+
+An exploratory, reproducible model chain asking whether fluid-borne ore particles can aggregate, focus
+downstream, and amplify through fault-valve dynamics into large-scale mineralization. At illustrative
+parameters, a 2-D Darcy fault valve implies physical transit times 6–7 orders of magnitude longer than
+the particle focusing window; bridge mechanisms require extreme channelization, a ~1.4e3 s local
+valve period, or unrealistic settling suppression. Every decimal in the paper is traced to a results
+file, and the limitations and evidence gaps are stated explicitly.
+
+[Read the preprint](https://doi.org/10.5281/zenodo.25247591) ·
+[Code](https://github.com/beici-dev/ore-aggregation) ·
+[PDF release](https://github.com/beici-dev/ore-aggregation/releases/tag/v0.7.0)
+
 **[Residual spatial structure is necessary for the cross-validation gap; locatability sets its size](https://doi.org/10.5281/zenodo.25040929)** ·
 preprint, 2026
 
@@ -78,6 +92,7 @@ Darcy parameter study of fault-controlled hydrothermal fluid flow.
 
 ## Writing
 
+- [Can ore-forming particles aggregate into a giant deposit? I built a model chain, and it returned a 6-7 order-of-magnitude problem](https://dev.to/beicidev/can-ore-forming-particles-aggregate-into-a-giant-deposit-i-built-a-model-chain-and-it-returned-a-4pin)
 - [A quarter of the datasets in a scientific archive had a unit error](https://dev.to/beicidev/a-quarter-of-the-datasets-in-a-scientific-archive-had-a-unit-error-57lm)
 - [I implemented a 124-year-old geological calculation and got a basalt with 17% corundum](https://dev.to/beicidev/i-implemented-a-124-year-old-geological-calculation-and-got-a-basalt-with-17-corundum-3997)
 - [Your cross-validation score is inflated three times](https://dev.to/beicidev/your-cross-validation-score-is-inflated-three-times-and-use-spatial-cv-does-not-fix-it-1dj2)
