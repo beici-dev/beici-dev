@@ -8,20 +8,23 @@ README section listing what does not work.
 
 ## Papers
 
-**[Project AGGREGATE: exploratory modelling of particle aggregation, transport, and fault-valve scale constraints in hydrothermal ore systems](https://doi.org/10.5281/zenodo.25250636)** ·
+**[Project AGGREGATE: exploratory modelling of particle aggregation, transport, and fault-valve scale constraints in hydrothermal ore systems](https://doi.org/10.5281/zenodo.25332415)** ·
 working paper / preprint (not peer reviewed), 2026
 
 An exploratory, reproducible model chain asking whether fluid-borne ore particles can aggregate, focus
 downstream, and amplify through fault-valve dynamics into large-scale mineralization. A 2-D Darcy
 fault valve implies physical transit times 6–7 orders of magnitude longer than the particle focusing
 window; bridge mechanisms require extreme channelization, a ~1.4e3 s local valve period, or
-unrealistic settling suppression. Version 0.8 adds 9-source full-text/web evidence audits, an Ag-first
-~130 °C acanthite benchmark, and a high-salinity CCC stability proxy. Every decimal in the paper is
-traced to a results file, and the limitations and evidence gaps are stated explicitly.
+unrealistic settling suppression. Version 0.9 adds fractal/porous floc settling, heterogeneous
+fast-path travel-time ensembles, an evidence-gap matrix with eight pre-registered validation
+protocols, rapid metadata-only research-opportunity screening (isotope geochemistry and
+sedimentology), a clumped-isotope detection-power design, and sediment-hosted colloidal sulfide
+settling and aggregation-settling phase diagrams. Every decimal in the paper is traced to a results
+file, and the limitations and evidence gaps are stated explicitly.
 
-[Read the preprint](https://doi.org/10.5281/zenodo.25250636) ·
+[Read the preprint](https://doi.org/10.5281/zenodo.25332415) ·
 [Code](https://github.com/beici-dev/ore-aggregation) ·
-[PDF release](https://github.com/beici-dev/ore-aggregation/releases/tag/v0.8.0)
+[PDF release](https://github.com/beici-dev/ore-aggregation/releases/tag/v0.9.0)
 
 **[Residual spatial structure is necessary for the cross-validation gap; locatability sets its size](https://doi.org/10.5281/zenodo.25040929)** ·
 preprint, 2026
