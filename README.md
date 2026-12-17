@@ -6,6 +6,10 @@ Earth-science data and calculations, with the numbers checked. Every project her
 test that reproduces the published value, a continuous integration run that fails if it moves, and a
 README section listing what does not work.
 
+![Figure 1. Portfolio overview: papers and open tools.](docs/overview.png)
+
+*Figure 1. Portfolio overview: three preprints and five open tools, each with a DOI, tests, CI and a README that states its limits.*
+
 ## Papers
 
 **[Project AGGREGATE: exploratory modelling of particle aggregation, transport, and fault-valve scale constraints in hydrothermal ore systems](https://doi.org/10.5281/zenodo.25332415)** ·
