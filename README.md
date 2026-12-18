@@ -12,7 +12,7 @@ README section listing what does not work.
 
 ## Papers
 
-**[Project AGGREGATE: exploratory modelling of particle aggregation, transport, and fault-valve scale constraints in hydrothermal ore systems](https://doi.org/10.5281/zenodo.25332415)** ·
+**[Project AGGREGATE: exploratory modelling of particle aggregation, transport, and fault-valve scale constraints in hydrothermal ore systems](https://doi.org/10.5281/zenodo.25364382)** ·
 working paper / preprint (not peer reviewed), 2026
 
 An exploratory, reproducible model chain asking whether fluid-borne ore particles can aggregate, focus
@@ -23,12 +23,16 @@ unrealistic settling suppression. Version 0.9 adds fractal/porous floc settling,
 fast-path travel-time ensembles, an evidence-gap matrix with eight pre-registered validation
 protocols, rapid metadata-only research-opportunity screening (isotope geochemistry and
 sedimentology), a clumped-isotope detection-power design, and sediment-hosted colloidal sulfide
-settling and aggregation-settling phase diagrams. Every decimal in the paper is traced to a results
-file, and the limitations and evidence gaps are stated explicitly.
+settling and aggregation-settling phase diagrams. Version 0.10 adds the four-round I6
+minimum-channelization study: a 2-D Darcy streamline + resuspension pilot finds that without
+resuspension the downstream-half yield is numerically zero (≤2.77e-11), whereas reversible
+resuspension reaches 0.195–0.199 only at very low f_perm (1e-11–1e-7 for H = 1 mm–10 m), narrowing
+I6 to a conditional lower bound. Every decimal in the paper is traced to a results file, and the
+limitations and evidence gaps are stated explicitly.
 
-[Read the preprint](https://doi.org/10.5281/zenodo.25332415) ·
+[Read the preprint](https://doi.org/10.5281/zenodo.25364382) ·
 [Code](https://github.com/beici-dev/ore-aggregation) ·
-[PDF release](https://github.com/beici-dev/ore-aggregation/releases/tag/v0.9.0)
+[PDF release](https://github.com/beici-dev/ore-aggregation/releases/tag/v0.10.0)
 
 **[Residual spatial structure is necessary for the cross-validation gap; locatability sets its size](https://doi.org/10.5281/zenodo.25040929)** ·
 preprint, 2026
