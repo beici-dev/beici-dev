@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Earth science data and calculations, with the numbers checked</title>
-<meta name="description" content="Five open tools for mineralogy, petrology, geochemistry and sedimentology, each with a DOI, a test suite, and a notebook you can run in the browser.">
+<meta name="description" content="Six open tools for mineralogy, petrology, geochemistry and sedimentology, plus a deterministic geoscience benchmark, each with a DOI, a test suite, and a notebook or site you can open in the browser.">
 <meta property="og:title" content="Earth science data and calculations, with the numbers checked">
-<meta property="og:description" content="Five open tools for mineralogy, petrology, geochemistry and sedimentology. Each with a DOI, tests, and a notebook that runs in the browser.">
+<meta property="og:description" content="Six open tools for mineralogy, petrology, geochemistry and sedimentology, plus a deterministic geoscience benchmark. Each with a DOI and tests.">
 <meta property="og:url" content="https://beici-dev.github.io/beici-dev/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://beici-dev.github.io/beici-dev/">
@@ -51,13 +51,14 @@ footer a{color:var(--accent)}
 <div class="wrap">
 
 <h1>Earth science data and calculations, with the numbers checked</h1>
-<p class="lede">Five open tools for mineralogy, petrology, ore deposits, geochemistry and
-sedimentology. Each has a DOI, a test suite, and a notebook that runs in a browser without
-installing anything. Each one states in its README what it does not solve.</p>
+<p class="lede">Six open tools for mineralogy, petrology, ore deposits, geochemistry and
+sedimentology, plus a deterministic geoscience benchmark. Each has a DOI and a test suite, most
+have a notebook that runs in a browser without installing anything, and each one states in its
+README what it does not solve.</p>
 
 <figure style="margin:2rem 0 2.6rem">
-  <img src="docs/overview.png" alt="Portfolio overview: three preprints and five open tools" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px">
-  <figcaption style="color:var(--mute);font-size:.86rem;margin-top:.6rem">Figure 1. Portfolio overview: three preprints and five open tools, each with a DOI, tests, CI and a README that states its limits.</figcaption>
+  <img src="docs/overview.png" alt="Portfolio overview: three preprints and six open tools" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px">
+  <figcaption style="color:var(--mute);font-size:.86rem;margin-top:.6rem">Figure 1. Portfolio overview: three preprints and six open tools, each with a DOI, tests, CI and a README that states its limits.</figcaption>
 </figure>
 
 <h2>Papers</h2>
@@ -158,8 +159,8 @@ installing anything. Each one states in its README what it does not solve.</p>
   <h3><a href="https://github.com/beici-dev/minform">minform</a></h3>
   <p class="what">Mineral formula recalculation from electron microprobe analyses, with the
   normalisation basis made explicit. The same hornblende gives 1.717 atoms of ferric iron on the
-  24-anion, 15-cation basis and 0.878 on the IMA 13-cation basis.</p>
-  <div class="fact"><span>18 tests</span><span>feldspar &middot; pyroxene &middot; olivine &middot; garnet &middot; amphibole</span>
+  24-anion, 15-cation basis and 0.701 on the IMA 13-cation basis.</p>
+  <div class="fact"><span>19 tests</span><span>feldspar &middot; pyroxene &middot; olivine &middot; garnet &middot; amphibole</span>
   <span>Droop cation balance</span></div>
   <div class="links">
     <a href="https://doi.org/10.5281/zenodo.25011912">DOI</a>
@@ -167,7 +168,31 @@ installing anything. Each one states in its README what it does not solve.</p>
     <a href="https://github.com/beici-dev/minform">Code</a>
   </div>
   <p class="note">The obvious way to estimate ferric iron is degenerate. The README explains why,
-  because the first version here made that mistake and a test caught it on one Python version only.</p>
+  because the first version here made that mistake and a test caught it on one Python version only.
+  The 13-cation values were later corrected (0.878 &rarr; 0.701) after an independent
+  reimplementation found an inverted bisection; <a href="https://github.com/beici-dev/minform/pull/2">PR #2</a>
+  has the fix and a regression test.</p>
+</div>
+
+<h2>Benchmark</h2>
+<div class="card">
+  <h3><a href="https://github.com/beici-dev/geoveribench">geoveribench</a> &middot; <a href="https://beici-dev.github.io/geoveribench/">live site</a></h3>
+  <p class="what">A deterministic benchmark and MCP tooling for verifiable geoscience AI: 24 public
+  micro-tasks across mineralogy, petrology and ore deposits, each with a frozen reference answer
+  and a plain-Python grader. No LLM judge. Repeated-run protocol with task-level intervals, an
+  explicit timeout/error taxonomy, and failed calls kept in the denominator. The same task set is
+  exposed through a dependency-free stdio MCP server.</p>
+  <div class="fact"><span>24 tasks &middot; 3 tracks</span><span>43 independently recomputed checks &middot; 21 tasks</span>
+  <span>3 models &times; 3 repeats baseline</span><span>no LLM judge</span></div>
+  <div class="links">
+    <a href="https://doi.org/10.5281/zenodo.25386952">DOI</a>
+    <a href="https://beici-dev.github.io/geoveribench/">Live benchmark</a>
+    <a href="https://github.com/beici-dev/geoveribench/releases/tag/v0.2.0">Release</a>
+    <a href="https://github.com/beici-dev/geoveribench">Code</a>
+  </div>
+  <p class="note">The baseline is a snapshot, not a ranking: the three models' 95% intervals overlap
+  broadly. External human validation is open (no reports received), and independent recomputation
+  has already corrected two reference values.</p>
 </div>
 
 <h2>Petrology</h2>

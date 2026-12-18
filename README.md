@@ -1,6 +1,6 @@
 # beici-dev
 
-**All five tools on one page: https://beici-dev.github.io/beici-dev/**
+**All six tools on one page: https://beici-dev.github.io/beici-dev/**
 
 Earth-science data and calculations, with the numbers checked. Every project here ships the check: a
 test that reproduces the published value, a continuous integration run that fails if it moves, and a
@@ -8,7 +8,7 @@ README section listing what does not work.
 
 ![Figure 1. Portfolio overview: papers and open tools.](docs/overview.png)
 
-*Figure 1. Portfolio overview: three preprints and five open tools, each with a DOI, tests, CI and a README that states its limits.*
+*Figure 1. Portfolio overview: three preprints and six open tools, each with a DOI, tests, CI and a README that states its limits.*
 
 ## Papers
 
@@ -66,8 +66,10 @@ Every one has a notebook that runs in a browser, so nothing has to be installed 
 ### [minform](https://github.com/beici-dev/minform) · [doi:10.5281/zenodo.25011912](https://doi.org/10.5281/zenodo.25011912)
 
 Mineral formula recalculation from electron microprobe analyses. The same hornblende gives 1.717
-atoms of ferric iron on the 24-anion, 15-cation basis and 0.878 on the IMA 13-cation basis; both
-appear in published work, and neither is wrong so much as unstated.
+atoms of ferric iron on the 24-anion, 15-cation basis and 0.701 on the IMA 13-cation basis; both
+appear in published work, and neither is wrong so much as unstated. The 13-cation value was
+corrected from an earlier 0.878 after an independent reimplementation found an inverted bisection
+([PR #2](https://github.com/beici-dev/minform/pull/2)).
 
 [Run it](https://colab.research.google.com/github/beici-dev/minform/blob/main/mineral-formula-in-thirty-seconds.ipynb)
 
@@ -101,6 +103,20 @@ A 26-stage, multi-model research pipeline with a number-provenance gate: every d
 manuscript must be rendered by a named slot from a result file, or the build stops. Includes two
 example papers, cross-validation optimism as a function of search space and sample size, and a 2-D
 Darcy parameter study of fault-controlled hydrothermal fluid flow.
+
+## Benchmark
+
+### [geoveribench](https://github.com/beici-dev/geoveribench) · [doi:10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952)
+
+A deterministic benchmark and MCP tooling for verifiable geoscience AI: 24 public micro-tasks across
+mineralogy, petrology and ore deposits, each with a frozen reference and a plain-Python grader (no
+LLM judge). The v0.2 protocol adds repeated runs with task-level 95% intervals, an explicit
+timeout/HTTP error taxonomy, and a retry policy recorded separately from scoring; failed calls stay
+in the denominator as zero scores. A dependency-free stdio MCP server exposes task lookup and
+grading, with expected values hidden by default. Independent validation recomputes 43 checks across
+21 tasks without importing the upstream libraries and has corrected two reference values.
+
+[See the benchmark](https://beici-dev.github.io/geoveribench/) · [Release](https://github.com/beici-dev/geoveribench/releases/tag/v0.2.0)
 
 ## Writing
 
