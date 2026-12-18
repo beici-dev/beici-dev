@@ -104,6 +104,7 @@ Darcy parameter study of fault-controlled hydrothermal fluid flow.
 
 ## Writing
 
+- [A wrong decimal invalidates the interpretation: I built a deterministic geoscience benchmark and published the real numbers](https://dev.to/beicidev/a-wrong-decimal-invalidates-the-interpretation-i-built-a-deterministic-geoscience-benchmark-and-2fh7)
 - [Can ore-forming particles aggregate into a giant deposit? I built a model chain, and it returned a 6-7 order-of-magnitude problem](https://dev.to/beicidev/can-ore-forming-particles-aggregate-into-a-giant-deposit-i-built-a-model-chain-and-it-returned-a-4pin)
 - [A quarter of the datasets in a scientific archive had a unit error](https://dev.to/beicidev/a-quarter-of-the-datasets-in-a-scientific-archive-had-a-unit-error-57lm)
 - [I implemented a 124-year-old geological calculation and got a basalt with 17% corundum](https://dev.to/beicidev/i-implemented-a-124-year-old-geological-calculation-and-got-a-basalt-with-17-corundum-3997)
